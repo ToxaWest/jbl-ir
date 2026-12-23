@@ -1,199 +1,207 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The window background (panel_bg) is inset 24dp and its padding is applied by the window itself,
      so this padding is the card's inner padding only. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/content"
+<!-- Scrolls when the panel is taller than the screen: landscape, split screen, large font. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:paddingStart="20dp"
-    android:paddingTop="20dp"
-    android:paddingEnd="20dp"
-    android:paddingBottom="22dp">
+    android:overScrollMode="ifContentScrolls"
+    android:scrollbars="none">
 
     <LinearLayout
+        android:id="@+id/content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="22dp">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="@string/title"
-                android:textColor="@color/text_primary"
-                android:textSize="22sp" />
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/status"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:maxLines="2"
-                android:textColor="@color/text_secondary"
-                android:textSize="13sp"
-                android:text="@string/status_no_ir"
-                android:visibility="gone" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:maxLines="2"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    android:text="@string/status_no_ir"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/power"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_circle"
+                android:clickable="true"
+                android:contentDescription="@string/cmd_power"
+                android:focusable="true"
+                android:padding="11dp"
+                android:src="@drawable/ic_power"
+                android:tint="@color/text_primary" />
         </LinearLayout>
-
-        <ImageView
-            android:id="@+id/power"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="@drawable/bg_circle"
-            android:clickable="true"
-            android:contentDescription="@string/cmd_power"
-            android:focusable="true"
-            android:padding="11dp"
-            android:src="@drawable/ic_power"
-            android:tint="@color/text_primary" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginTop="18dp"
-        android:background="@drawable/bg_pill"
-        android:orientation="horizontal">
-
-        <ImageView android:id="@+id/vol_down" style="@style/RoundBtn"
-            android:contentDescription="@string/cmd_vol_down"
-            android:src="@drawable/ic_minus" android:tint="@color/text_primary" />
 
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_pill"
             android:orientation="horizontal">
-            <ImageView style="@style/TileIcon" android:layout_width="20dp" android:layout_height="20dp"
-                android:src="@drawable/ic_volume" android:tint="@color/accent" />
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="@string/volume"
-                android:textColor="@color/text_primary"
-                android:textSize="15sp" />
+
+            <ImageView android:id="@+id/vol_down" style="@style/RoundBtn"
+                android:contentDescription="@string/cmd_vol_down"
+                android:src="@drawable/ic_minus" android:tint="@color/text_primary" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="horizontal">
+                <ImageView style="@style/TileIcon" android:layout_width="20dp" android:layout_height="20dp"
+                    android:src="@drawable/ic_volume" android:tint="@color/accent" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/volume"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <ImageView android:id="@+id/vol_up" style="@style/RoundBtn"
+                android:contentDescription="@string/cmd_vol_up"
+                android:src="@drawable/ic_plus" android:tint="@color/text_primary" />
         </LinearLayout>
-
-        <ImageView android:id="@+id/vol_up" style="@style/RoundBtn"
-            android:contentDescription="@string/cmd_vol_up"
-            android:src="@drawable/ic_plus" android:tint="@color/text_primary" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginTop="8dp"
-        android:background="@drawable/bg_pill"
-        android:orientation="horizontal">
-
-        <ImageView android:id="@+id/bass_down" style="@style/RoundBtn"
-            android:contentDescription="@string/cmd_bass_down"
-            android:src="@drawable/ic_minus" android:tint="@color/text_primary" />
 
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_pill"
             android:orientation="horizontal">
-            <ImageView style="@style/TileIcon" android:layout_width="20dp" android:layout_height="20dp"
-                android:src="@drawable/ic_bass" android:tint="@color/accent" />
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:text="@string/bass"
-                android:textColor="@color/text_primary"
-                android:textSize="15sp" />
+
+            <ImageView android:id="@+id/bass_down" style="@style/RoundBtn"
+                android:contentDescription="@string/cmd_bass_down"
+                android:src="@drawable/ic_minus" android:tint="@color/text_primary" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="horizontal">
+                <ImageView style="@style/TileIcon" android:layout_width="20dp" android:layout_height="20dp"
+                    android:src="@drawable/ic_bass" android:tint="@color/accent" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/bass"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <ImageView android:id="@+id/bass_up" style="@style/RoundBtn"
+                android:contentDescription="@string/cmd_bass_up"
+                android:src="@drawable/ic_plus" android:tint="@color/text_primary" />
         </LinearLayout>
 
-        <ImageView android:id="@+id/bass_up" style="@style/RoundBtn"
-            android:contentDescription="@string/cmd_bass_up"
-            android:src="@drawable/ic_plus" android:tint="@color/text_primary" />
+        <TextView style="@style/SectionLabel" android:text="@string/source" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+                <LinearLayout android:id="@+id/src_hdmi" style="@style/Tile" 
+                    android:background="@drawable/bg_source"
+                    android:contentDescription="@string/src_hdmi">
+                    <ImageView style="@style/TileIcon" android:src="@drawable/ic_tv" android:tint="@color/source_fg" />
+                    <TextView style="@style/TileLabel" android:text="@string/src_hdmi" android:textColor="@color/source_fg" android:tag="label" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/src_optical" style="@style/Tile" android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_source"
+                    android:contentDescription="@string/src_optical">
+                    <ImageView style="@style/TileIcon" android:src="@drawable/ic_optical" android:tint="@color/source_fg" />
+                    <TextView style="@style/TileLabel" android:text="@string/src_optical" android:textColor="@color/source_fg" android:tag="label" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/src_bt" style="@style/Tile" android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_source"
+                    android:contentDescription="@string/src_bt">
+                    <ImageView style="@style/TileIcon" android:src="@drawable/ic_bluetooth" android:tint="@color/source_fg" />
+                    <TextView style="@style/TileLabel" android:text="@string/src_bt" android:textColor="@color/source_fg" android:tag="label" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/src_aux" style="@style/Tile" android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_source"
+                    android:contentDescription="@string/src_aux">
+                    <ImageView style="@style/TileIcon" android:src="@drawable/ic_aux" android:tint="@color/source_fg" />
+                    <TextView style="@style/TileLabel" android:text="@string/src_aux" android:textColor="@color/source_fg" android:tag="label" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/src_usb" style="@style/Tile" android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_source"
+                    android:contentDescription="@string/src_usb">
+                    <ImageView style="@style/TileIcon" android:src="@drawable/ic_usb" android:tint="@color/source_fg" />
+                    <TextView style="@style/TileLabel" android:text="@string/src_usb" android:textColor="@color/source_fg" android:tag="label" />
+                </LinearLayout>
+        </LinearLayout>
+
+        <TextView style="@style/SectionLabel" android:text="@string/sound" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+                <LinearLayout android:id="@+id/mute" style="@style/Tile" 
+                    android:background="@drawable/bg_card"
+                    android:contentDescription="@string/cmd_mute">
+                    <ImageView style="@style/TileIcon" android:src="@drawable/ic_mute" android:tint="@color/text_primary" />
+                    <TextView style="@style/TileLabel" android:text="@string/cmd_mute" android:textColor="@color/text_primary"  />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/surround" style="@style/Tile" android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_card"
+                    android:contentDescription="@string/surround">
+                    <ImageView style="@style/TileIcon" android:src="@drawable/ic_surround" android:tint="@color/text_primary" />
+                    <TextView style="@style/TileLabel" android:text="@string/surround" android:textColor="@color/text_primary"  />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/sound_mode" style="@style/Tile" android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_card"
+                    android:contentDescription="@string/sound_mode">
+                    <ImageView style="@style/TileIcon" android:src="@drawable/ic_mode" android:tint="@color/text_primary" />
+                    <TextView style="@style/TileLabel" android:text="@string/sound_mode" android:textColor="@color/text_primary"  />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/night" style="@style/Tile" android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_card"
+                    android:contentDescription="@string/night">
+                    <ImageView style="@style/TileIcon" android:src="@drawable/ic_night" android:tint="@color/text_primary" />
+                    <TextView style="@style/TileLabel" android:text="@string/night" android:textColor="@color/text_primary"  />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/beeps" style="@style/Tile" android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_card"
+                    android:contentDescription="@string/beeps">
+                    <ImageView style="@style/TileIcon" android:src="@drawable/ic_beeps" android:tint="@color/text_primary" />
+                    <TextView style="@style/TileLabel" android:text="@string/beeps" android:textColor="@color/text_primary"  />
+                </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
-
-    <TextView style="@style/SectionLabel" android:text="@string/source" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-            <LinearLayout android:id="@+id/src_hdmi" style="@style/Tile" 
-                android:background="@drawable/bg_source"
-                android:contentDescription="@string/src_hdmi">
-                <ImageView style="@style/TileIcon" android:src="@drawable/ic_tv" android:tint="@color/source_fg" />
-                <TextView style="@style/TileLabel" android:text="@string/src_hdmi" android:textColor="@color/source_fg" android:tag="label" />
-            </LinearLayout>
-            <LinearLayout android:id="@+id/src_optical" style="@style/Tile" android:layout_marginStart="8dp"
-                android:background="@drawable/bg_source"
-                android:contentDescription="@string/src_optical">
-                <ImageView style="@style/TileIcon" android:src="@drawable/ic_optical" android:tint="@color/source_fg" />
-                <TextView style="@style/TileLabel" android:text="@string/src_optical" android:textColor="@color/source_fg" android:tag="label" />
-            </LinearLayout>
-            <LinearLayout android:id="@+id/src_bt" style="@style/Tile" android:layout_marginStart="8dp"
-                android:background="@drawable/bg_source"
-                android:contentDescription="@string/src_bt">
-                <ImageView style="@style/TileIcon" android:src="@drawable/ic_bluetooth" android:tint="@color/source_fg" />
-                <TextView style="@style/TileLabel" android:text="@string/src_bt" android:textColor="@color/source_fg" android:tag="label" />
-            </LinearLayout>
-            <LinearLayout android:id="@+id/src_aux" style="@style/Tile" android:layout_marginStart="8dp"
-                android:background="@drawable/bg_source"
-                android:contentDescription="@string/src_aux">
-                <ImageView style="@style/TileIcon" android:src="@drawable/ic_aux" android:tint="@color/source_fg" />
-                <TextView style="@style/TileLabel" android:text="@string/src_aux" android:textColor="@color/source_fg" android:tag="label" />
-            </LinearLayout>
-            <LinearLayout android:id="@+id/src_usb" style="@style/Tile" android:layout_marginStart="8dp"
-                android:background="@drawable/bg_source"
-                android:contentDescription="@string/src_usb">
-                <ImageView style="@style/TileIcon" android:src="@drawable/ic_usb" android:tint="@color/source_fg" />
-                <TextView style="@style/TileLabel" android:text="@string/src_usb" android:textColor="@color/source_fg" android:tag="label" />
-            </LinearLayout>
-    </LinearLayout>
-
-    <TextView style="@style/SectionLabel" android:text="@string/sound" />
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-            <LinearLayout android:id="@+id/mute" style="@style/Tile" 
-                android:background="@drawable/bg_card"
-                android:contentDescription="@string/cmd_mute">
-                <ImageView style="@style/TileIcon" android:src="@drawable/ic_mute" android:tint="@color/text_primary" />
-                <TextView style="@style/TileLabel" android:text="@string/cmd_mute" android:textColor="@color/text_primary"  />
-            </LinearLayout>
-            <LinearLayout android:id="@+id/surround" style="@style/Tile" android:layout_marginStart="8dp"
-                android:background="@drawable/bg_card"
-                android:contentDescription="@string/surround">
-                <ImageView style="@style/TileIcon" android:src="@drawable/ic_surround" android:tint="@color/text_primary" />
-                <TextView style="@style/TileLabel" android:text="@string/surround" android:textColor="@color/text_primary"  />
-            </LinearLayout>
-            <LinearLayout android:id="@+id/sound_mode" style="@style/Tile" android:layout_marginStart="8dp"
-                android:background="@drawable/bg_card"
-                android:contentDescription="@string/sound_mode">
-                <ImageView style="@style/TileIcon" android:src="@drawable/ic_mode" android:tint="@color/text_primary" />
-                <TextView style="@style/TileLabel" android:text="@string/sound_mode" android:textColor="@color/text_primary"  />
-            </LinearLayout>
-            <LinearLayout android:id="@+id/night" style="@style/Tile" android:layout_marginStart="8dp"
-                android:background="@drawable/bg_card"
-                android:contentDescription="@string/night">
-                <ImageView style="@style/TileIcon" android:src="@drawable/ic_night" android:tint="@color/text_primary" />
-                <TextView style="@style/TileLabel" android:text="@string/night" android:textColor="@color/text_primary"  />
-            </LinearLayout>
-            <LinearLayout android:id="@+id/beeps" style="@style/Tile" android:layout_marginStart="8dp"
-                android:background="@drawable/bg_card"
-                android:contentDescription="@string/beeps">
-                <ImageView style="@style/TileIcon" android:src="@drawable/ic_beeps" android:tint="@color/text_primary" />
-                <TextView style="@style/TileLabel" android:text="@string/beeps" android:textColor="@color/text_primary"  />
-            </LinearLayout>
-    </LinearLayout>
-</LinearLayout>
+</ScrollView>

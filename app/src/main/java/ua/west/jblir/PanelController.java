@@ -10,7 +10,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.TextView;
 
 import java.util.function.Consumer;
 
@@ -76,7 +75,8 @@ final class PanelController {
     private void applyBlur(boolean enabled) {
         window.setBackgroundDrawableResource(enabled ? R.drawable.panel_bg : R.drawable.panel_bg_solid);
         WindowManager.LayoutParams lp = window.getAttributes();
-        if (!enabled) lp.flags &= ~WindowManager.LayoutParams.FLAG_BLUR_BEHIND;
+        if (enabled) lp.flags |= WindowManager.LayoutParams.FLAG_BLUR_BEHIND;
+        else lp.flags &= ~WindowManager.LayoutParams.FLAG_BLUR_BEHIND;
         window.setAttributes(lp);
     }
 

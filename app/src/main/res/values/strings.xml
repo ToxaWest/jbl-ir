@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">JBL Remote</string>
+    <string name="tile_label" translatable="false">JBL</string>
+    <string name="tile_subtitle">Remote</string>
+    <string name="tile_no_ir">No IR</string>
+    <string name="title" translatable="false">JBL Bar Studio</string>
+    <string name="status_no_ir">This phone has no IR blaster</string>
+    <string name="cmd_power">Power</string>
+    <string name="volume">Volume</string>
+    <string name="cmd_vol_up">Volume up</string>
+    <string name="cmd_vol_down">Volume down</string>
+    <string name="cmd_mute">Mute</string>
+    <string name="bass">Bass</string>
+    <string name="cmd_bass_up">Bass up</string>
+    <string name="cmd_bass_down">Bass down</string>
+    <string name="source">Source</string>
+    <string name="src_hdmi">HDMI</string>
+    <string name="src_optical">Optical</string>
+    <string name="src_bt">Bluetooth</string>
+    <string name="src_aux">AUX</string>
+    <string name="src_usb">USB</string>
+    <string name="sound">Sound</string>
+    <string name="surround">Surround</string>
+    <string name="sound_mode">Mode</string>
+    <string name="night">Night</string>
+    <string name="beeps">Beeps</string>
+</resources>

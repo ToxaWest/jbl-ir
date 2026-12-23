@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">JBL Пульт</string>
+    <string name="tile_subtitle">Пульт</string>
+    <string name="tile_no_ir">Немає ІЧ</string>
+    <string name="status_no_ir">У телефоні немає ІЧ-передавача</string>
+    <string name="cmd_power">Живлення</string>
+    <string name="volume">Гучність</string>
+    <string name="cmd_vol_up">Гучність +</string>
+    <string name="cmd_vol_down">Гучність −</string>
+    <string name="cmd_mute">Тиша</string>
+    <string name="bass">Баси</string>
+    <string name="cmd_bass_up">Баси +</string>
+    <string name="cmd_bass_down">Баси −</string>
+    <string name="source">Джерело</string>
+    <string name="src_hdmi">HDMI</string>
+    <string name="src_optical">Оптика</string>
+    <string name="src_bt">Bluetooth</string>
+    <string name="src_aux">AUX</string>
+    <string name="src_usb">USB</string>
+    <string name="sound">Звук</string>
+    <string name="surround">Об’ємний</string>
+    <string name="sound_mode">Режим</string>
+    <string name="night">Нічний</string>
+    <string name="beeps">Сигнали</string>
+</resources>

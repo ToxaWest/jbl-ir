@@ -1,0 +1,3 @@
+<resources>
+    <style name="PanelBase" parent="android:Theme.Material.Dialog.NoActionBar" />
+</resources>

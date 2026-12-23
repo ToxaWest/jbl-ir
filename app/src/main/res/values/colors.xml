@@ -1,0 +1,13 @@
+<resources>
+    <color name="panel">#B8F7F7FA</color>
+    <color name="panel_solid">#FFF2F2F5</color>
+    <color name="card">#B3FFFFFF</color>
+    <color name="panel_rim">#99FFFFFF</color>
+    <color name="ripple">#1F000000</color>
+    <color name="text_primary">#E6000000</color>
+    <color name="text_secondary">#8C000000</color>
+    
+    <color name="accent">@android:color/system_accent1_600</color>
+    <color name="on_accent">#FFFFFFFF</color>
+    <color name="launcher_bg">#FF1F1F22</color>
+</resources>

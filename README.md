@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://github.com/ToxaWest/jbl-ir/releases/latest"><img src="https://img.shields.io/github/v/release/ToxaWest/jbl-ir?label=release" alt="Latest release"></a>
   <a href="https://github.com/ToxaWest/jbl-ir/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/ToxaWest/jbl-ir/build.yml?branch=main" alt="Build"></a>
-  <img src="https://img.shields.io/badge/Android-16%2B-3ddc84?logo=android&logoColor=white" alt="Android 16 or newer">
+  <img src="https://img.shields.io/badge/Android-12%2B-3ddc84?logo=android&logoColor=white" alt="Android 12 or newer">
 </p>
 <p align="center"><a href="https://github.com/ToxaWest/jbl-ir/releases/latest/download/jbl-remote.apk"><b>⬇ Download the APK</b></a></p>
 
@@ -28,7 +28,7 @@
 2. Open Quick Settings, tap **Edit**, and drag the **JBL** tile into place.
 3. Tap the tile and point the phone at the soundbar.
 
-Made for the **JBL Bar Studio**. You need Android 16 or newer and a phone with an IR blaster.
+Made for the **JBL Bar Studio**. You need Android 12 or newer and a phone with an IR blaster.
 
 There is no launcher icon: the app lives in Quick Settings. Long-press the tile to open the panel as a separate window.
 

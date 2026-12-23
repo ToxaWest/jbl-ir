@@ -9,8 +9,7 @@ import java.util.concurrent.Executors;
 
 /**
  * JBL Bar Studio IR codes (NEC extended, 38 kHz).
- * Codes from github.com/potchin/hass-jbl-bar-studio (LIRC scancodes, address 16 bit + command 8 bit).
- * The LIRC address's high byte is the first byte on the wire; every byte goes LSB first.
+ * An address is 16 bits, a command is 8 bits. The address's high byte is the first byte on the wire; every byte goes LSB first.
  */
 final class IrRemote {
 

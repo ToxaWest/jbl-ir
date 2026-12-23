@@ -32,6 +32,8 @@ Made for the **JBL Bar Studio**. You need Android 16 or newer and a phone with a
 
 There is no launcher icon: the app lives in Quick Settings. Long-press the tile to open the panel as a separate window.
 
+Also for the TV: [TV Remote](https://github.com/ToxaWest/tv-remote) controls Android TV from Quick Settings, and [TV Stream Link](https://github.com/ToxaWest/TV-Stream-Link) sends video links to it.
+
 ---
 
-<sub>English and Ukrainian · [Changelog](CHANGELOG.md) · [Building from source](docs/build.md) · Not affiliated with JBL or HARMAN</sub>
+<sub>English and Ukrainian · [Changelog](CHANGELOG.md) · [Building from source](docs/build.md) · [GPL-3.0](LICENSE) · Not affiliated with JBL or HARMAN</sub>

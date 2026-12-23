@@ -1,8 +1,18 @@
-# JBL Remote
+<p align="center"><img src="docs/icon.svg" width="112" alt=""></p>
+<h1 align="center">JBL Remote</h1>
+<p align="center"><b>Control a JBL Bar Studio soundbar from Quick Settings, through your phone’s IR blaster.</b></p>
+<p align="center">
+  <a href="https://github.com/ToxaWest/jbl-ir/releases/latest"><img src="https://img.shields.io/github/v/release/ToxaWest/jbl-ir?label=release" alt="Latest release"></a>
+  <a href="https://github.com/ToxaWest/jbl-ir/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/ToxaWest/jbl-ir/build.yml?branch=main" alt="Build"></a>
+  <img src="https://img.shields.io/badge/Android-16%2B-3ddc84?logo=android&logoColor=white" alt="Android 16 or newer">
+</p>
+<p align="center"><a href="https://github.com/ToxaWest/jbl-ir/releases/latest/download/jbl-remote.apk"><b>⬇ Download the APK</b></a></p>
 
-**An infrared remote for the JBL Bar Studio soundbar, right in Quick Settings.**
+<p align="center">
+  <img src="docs/panel.png" width="320" alt="The remote panel: power, volume, bass, sources and sound modes">
+</p>
 
-The app has no launcher icon. Add the **JBL** tile to Quick Settings, and tapping it opens a small panel over the shade, styled like the ColorOS system dialogs. Your phone sends the commands through its IR blaster.
+The soundbar’s remote as a tile in Quick Settings: tap it and a panel opens over the shade. It needs no Wi‑Fi, no pairing, and no internet permission.
 
 ## Features
 
@@ -10,31 +20,48 @@ The app has no launcher icon. Add the **JBL** tile to Quick Settings, and tappin
 - Sources: HDMI ARC, Optical, Bluetooth, AUX, USB. The app remembers the last one you picked.
 - Mute, Surround, Sound mode, Night mode, and button beeps.
 - Translucent, blurred panel that follows the system light/dark theme and font.
-- English interface, plus a Ukrainian translation.
-
-## Requirements
-
-- Android 16 (API 36) or newer.
-- A phone with an IR blaster (`ConsumerIrManager`). Without one, the tile shows **No IR** and is disabled.
+- English and Ukrainian.
 
 ## Install
 
-1. Install the APK.
+You need Android 16 or newer and a phone with an **IR blaster**. Without one, the tile shows **No IR** and is disabled.
+
+1. Install [`jbl-remote.apk`](https://github.com/ToxaWest/jbl-ir/releases/latest/download/jbl-remote.apk).
 2. Open Quick Settings and tap **Edit**.
 3. Drag the **JBL** tile into place.
 
-Long-pressing the tile opens the same panel as a separate window.
+<p align="center"><img src="docs/tile.png" width="220" alt="The JBL tile in Quick Settings"></p>
 
-## How it works
+The app has no launcher icon: it lives only in Quick Settings. Long-press the tile to open the same panel as a separate window.
 
-Commands are NEC extended frames at 38 kHz.
+To get updates automatically, add this repository to [Obtainium](https://github.com/ImranR98/Obtainium).
 
-| Address  | Commands |
-|----------|----------|
-| `0x8474` | Power |
-| `0x8070` | Volume, mute, bass, surround, beeps, HDMI ARC, Optical, Bluetooth, AUX |
-| `0x8676` | USB, sound mode |
-| `0x8272` | Night mode |
+## IR codes
+
+Commands are NEC extended frames at 38 kHz, sent as address (high byte, low byte), command, and inverted command, least significant bit first. The codes come from [potchin/hass-jbl-bar-studio](https://github.com/potchin/hass-jbl-bar-studio).
+
+<details>
+<summary>All codes</summary>
+
+| Address  | Command | Button |
+|----------|---------|--------|
+| `0x8474` | `0xFF` | Power |
+| `0x8070` | `0xC7` | Volume up |
+| `0x8070` | `0xC8` | Volume down |
+| `0x8070` | `0xC1` | Mute |
+| `0x8070` | `0xEC` | Bass up |
+| `0x8070` | `0xED` | Bass down |
+| `0x8070` | `0xAE` | Surround |
+| `0x8070` | `0xEA` | Beeps |
+| `0x8070` | `0xB9` | HDMI ARC |
+| `0x8070` | `0xF9` | Optical |
+| `0x8070` | `0xBA` | Bluetooth |
+| `0x8070` | `0xB4` | AUX |
+| `0x8676` | `0xB5` | USB |
+| `0x8676` | `0xAF` | Sound mode |
+| `0x8272` | `0x96` | Night mode |
+
+</details>
 
 ## Build
 
@@ -45,17 +72,19 @@ You need JDK 17 or newer and the Android SDK (platform 36). Point to the SDK wit
 # app/build/outputs/apk/release/app-release.apk
 ```
 
+<details>
+<summary>Signing and releases</summary>
+
 ### Signing
 
-Android installs an update only if it is signed with the same key as the installed app. Every release so far uses this certificate:
+Android installs an update only if it is signed with the same key as the installed app. Every version so far uses this certificate:
 
 ```
 SHA-256: 63:EC:E9:51:DB:D1:CD:F0:CB:EF:13:54:C3:C9:11:BA:A7:F9:0A:AF:CA:D2:5A:D6:F5:84:BB:E7:45:D2:F0:C2
 ```
 
-How the release build picks its key:
-- If `SIGNING_KEYSTORE` is set, it signs with that keystore. It reads the other values from `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, and `SIGNING_KEY_PASSWORD`.
-- If `SIGNING_KEYSTORE` is not set, it falls back to the local debug key (`~/.android/debug.keystore`).
+- If `SIGNING_KEYSTORE` is set, the release build signs with that keystore. It reads the other values from `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, and `SIGNING_KEY_PASSWORD`.
+- If it is not set, the build falls back to the local debug key (`~/.android/debug.keystore`).
 
 To check which key an APK is signed with:
 
@@ -63,4 +92,16 @@ To check which key an APK is signed with:
 apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk
 ```
 
-To publish an update, raise `versionCode` and `versionName` in `app/build.gradle.kts`.
+### Releasing
+
+1. Raise `versionCode` and `versionName` in `app/build.gradle.kts`, and describe the version in `CHANGELOG.md`.
+2. Push to `main`. GitHub Actions builds and signs the APK, checks the key and the version, and prepares a draft release.
+3. Publish the draft.
+
+GitHub Actions takes the key from the repository secrets `SIGNING_KEYSTORE_BASE64`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, and `SIGNING_KEY_PASSWORD`.
+
+</details>
+
+---
+
+Not affiliated with JBL or HARMAN. JBL is a trademark of HARMAN International Industries.
